@@ -13,18 +13,27 @@ class ProductDetailScreen extends StatefulWidget {
 }
 
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
-  late Product displayProduct;
+  Product? displayProduct;
   int quantity = 1;
 
   @override
-  void initState() {
-    super.initState();
-    // If no product passed, use first sample product
-    displayProduct = widget.product ?? Product.sampleProducts.first;
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    displayProduct ??=
+        widget.product ?? ModalRoute.of(context)?.settings.arguments as Product?;
   }
 
   @override
   Widget build(BuildContext context) {
+    final product = displayProduct;
+    if (product == null) {
+      return const Scaffold(
+        body: Center(
+          child: Text('No product selected.'),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -62,7 +71,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
               ),
               child: Image.network(
-                displayProduct.imageUrl,
+                product.imageUrl,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return Center(
@@ -89,7 +98,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      displayProduct.category,
+                      product.category,
                       style: TextStyle(
                         color: Color(0xFF0D9488),
                         fontWeight: FontWeight.w600,
@@ -100,7 +109,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   SizedBox(height: 12),
                   // Product Name
                   Text(
-                    displayProduct.name,
+                    product.name,
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
@@ -118,7 +127,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           (i) => Icon(
                             Icons.star_rounded,
                             size: 18,
-                            color: i < displayProduct.rating.toInt()
+                            color: i < product.rating.toInt()
                                 ? Color(0xFF0D9488)
                                 : Colors.grey[300],
                           ),
@@ -126,7 +135,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       ),
                       SizedBox(width: 8),
                       Text(
-                        "${displayProduct.rating}",
+                        "${product.rating}",
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 14,
@@ -135,7 +144,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       ),
                       SizedBox(width: 4),
                       Text(
-                        "(${displayProduct.reviews} reviews)",
+                        "(${product.reviews} reviews)",
                         style: TextStyle(
                           fontSize: 13,
                           color: Colors.grey[600],
@@ -160,7 +169,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           ),
                           SizedBox(height: 4),
                           Text(
-                            "\$${displayProduct.price.toStringAsFixed(2)}",
+                            "\$${product.price.toStringAsFixed(2)}",
                             style: TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
@@ -231,7 +240,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    "Premium quality ${displayProduct.name.toLowerCase()} that combines style and comfort. Perfect for any occasion, this product is crafted with attention to detail and high-quality materials.",
+                    product.description.isEmpty
+                        ? "Premium quality ${product.name.toLowerCase()} that combines style and comfort."
+                        : product.description,
                     style: TextStyle(
                       fontSize: 13,
                       color: Colors.grey[700],
@@ -262,12 +273,30 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     child: Material(
                       color: Colors.transparent,
                       child: InkWell(
-                        onTap: () {
-                          context.read<CartProvider>().addToCart(displayProduct, quantity: quantity);
+                        onTap: () async {
+                          try {
+                            await context
+                                .read<CartProvider>()
+                                .addToCart(product, quantity: quantity);
+                          } catch (error) {
+                            if (!context.mounted) {
+                              return;
+                            }
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(error.toString()),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                            return;
+                          }
+                          if (!context.mounted) {
+                            return;
+                          }
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                "Added $quantity ${displayProduct.name} to cart",
+                                "Added $quantity ${product.name} to cart",
                               ),
                               backgroundColor: Color(0xFF0D9488),
                               duration: Duration(seconds: 2),
@@ -304,7 +333,26 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     child: Material(
                       color: Colors.transparent,
                       child: InkWell(
-                        onTap: () {
+                        onTap: () async {
+                          try {
+                            await context
+                                .read<CartProvider>()
+                                .addToCart(product, quantity: quantity);
+                          } catch (error) {
+                            if (!context.mounted) {
+                              return;
+                            }
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(error.toString()),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                            return;
+                          }
+                          if (!context.mounted) {
+                            return;
+                          }
                           Navigator.pushNamed(context, '/checkout');
                         },
                         borderRadius: BorderRadius.circular(15),

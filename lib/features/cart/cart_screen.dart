@@ -25,6 +25,32 @@ class CartScreen extends StatelessWidget {
       ),
       body: Consumer<CartProvider>(
         builder: (context, cartProvider, child) {
+          if (cartProvider.isLoading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          if (cartProvider.error != null && cartProvider.items.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      cartProvider.error!,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () => context.read<CartProvider>().loadCart(),
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+
           if (cartProvider.items.isEmpty) {
             return Center(
               child: Column(
@@ -159,10 +185,26 @@ class CartScreen extends StatelessWidget {
                           ),
                         ) ?? false;
                       },
-                      onDismissed: (direction) {
-                        cartProvider.removeFromCart(cartItem.product.id);
+                      onDismissed: (direction) async {
+                        try {
+                          await cartProvider.removeFromCart(cartItem.product.id);
+                        } catch (error) {
+                          if (!context.mounted) {
+                            return;
+                          }
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(error.toString()),
+                              backgroundColor: Colors.red,
+                            ),
+                          );
+                          return;
+                        }
+                        if (!context.mounted) {
+                          return;
+                        }
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
+                          const SnackBar(
                             content: Text("Item removed from cart"),
                             backgroundColor: Color(0xFF0D9488),
                             duration: Duration(seconds: 1),
@@ -251,11 +293,24 @@ class CartScreen extends StatelessWidget {
                                             size: 16,
                                             color: Color(0xFF0D9488),
                                           ),
-                                          onPressed: () {
-                                            cartProvider.updateQuantity(
-                                              cartItem.product.id,
-                                              cartItem.quantity - 1,
-                                            );
+                                          onPressed: () async {
+                                            try {
+                                              await cartProvider.updateQuantity(
+                                                cartItem.product.id,
+                                                cartItem.quantity - 1,
+                                              );
+                                            } catch (error) {
+                                              if (!context.mounted) {
+                                                return;
+                                              }
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(error.toString()),
+                                                  backgroundColor: Colors.red,
+                                                ),
+                                              );
+                                            }
                                           },
                                           constraints:
                                               BoxConstraints.tightFor(
@@ -281,11 +336,24 @@ class CartScreen extends StatelessWidget {
                                             size: 16,
                                             color: Color(0xFF0D9488),
                                           ),
-                                          onPressed: () {
-                                            cartProvider.updateQuantity(
-                                              cartItem.product.id,
-                                              cartItem.quantity + 1,
-                                            );
+                                          onPressed: () async {
+                                            try {
+                                              await cartProvider.updateQuantity(
+                                                cartItem.product.id,
+                                                cartItem.quantity + 1,
+                                              );
+                                            } catch (error) {
+                                              if (!context.mounted) {
+                                                return;
+                                              }
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(error.toString()),
+                                                  backgroundColor: Colors.red,
+                                                ),
+                                              );
+                                            }
                                           },
                                           constraints:
                                               BoxConstraints.tightFor(
@@ -330,11 +398,31 @@ class CartScreen extends StatelessWidget {
                                         ),
                                       ),
                                       TextButton(
-                                        onPressed: () {
-                                          cartProvider.removeFromCart(cartItem.product.id);
+                                        onPressed: () async {
+                                          try {
+                                            await cartProvider.removeFromCart(
+                                              cartItem.product.id,
+                                            );
+                                          } catch (error) {
+                                            if (!context.mounted) {
+                                              return;
+                                            }
+                                            Navigator.pop(context);
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(
+                                              SnackBar(
+                                                content: Text(error.toString()),
+                                                backgroundColor: Colors.red,
+                                              ),
+                                            );
+                                            return;
+                                          }
+                                          if (!context.mounted) {
+                                            return;
+                                          }
                                           Navigator.pop(context);
                                           ScaffoldMessenger.of(context).showSnackBar(
-                                            SnackBar(
+                                            const SnackBar(
                                               content: Text("Item removed from cart"),
                                               backgroundColor: Color(0xFF0D9488),
                                               duration: Duration(seconds: 1),

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fashion_store_app/core/providers/cart_provider.dart';
 import 'package:fashion_store_app/core/providers/order_provider.dart';
-import 'package:fashion_store_app/core/models/order_model.dart';
+import 'package:fashion_store_app/core/providers/session_provider.dart';
+
+import '../orders/order_detail_screen.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -22,17 +24,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   String selectedPayment = 'card';
   String? promoCode;
   bool agreeToTerms = false;
+  bool isSubmitting = false;
 
   @override
   Widget build(BuildContext context) {
+    final sessionUser = context.watch<SessionProvider>().user;
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        foregroundColor: Color(0xFF134E4A),
+        foregroundColor: const Color(0xFF134E4A),
         elevation: 0,
-        title: Text(
-          "Checkout",
+        title: const Text(
+          'Checkout',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -47,226 +52,101 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             child: Column(
               children: [
                 Padding(
-                  padding: EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(16),
                   child: Form(
                     key: _formKey,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Shipping Information
-                        Text(
-                          "Shipping Information",
+                        const Text(
+                          'Shipping Information',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF134E4A),
                           ),
                         ),
-                        SizedBox(height: 16),
-                        // Full Name
+                        const SizedBox(height: 16),
                         TextFormField(
-                          decoration: InputDecoration(
-                            labelText: "Full Name",
-                            prefixIcon: Icon(
-                              Icons.person_rounded,
-                              color: Color(0xFF0D9488),
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Color(0xFF0D9488),
-                                width: 2,
-                              ),
-                            ),
+                          initialValue: sessionUser?.name,
+                          decoration: _inputDecoration(
+                            labelText: 'Full Name',
+                            icon: Icons.person_rounded,
                           ),
-                          validator: (value) {
-                            if (value?.isEmpty ?? true) {
-                              return "Please enter your full name";
-                            }
-                            return null;
-                          },
+                          validator: (value) =>
+                              value?.isEmpty ?? true ? 'Please enter your full name' : null,
                           onSaved: (value) => fullName = value,
                         ),
-                        SizedBox(height: 12),
-                        // Email
+                        const SizedBox(height: 12),
                         TextFormField(
-                          decoration: InputDecoration(
-                            labelText: "Email",
-                            prefixIcon: Icon(
-                              Icons.email_rounded,
-                              color: Color(0xFF0D9488),
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Color(0xFF0D9488),
-                                width: 2,
-                              ),
-                            ),
+                          initialValue: sessionUser?.email,
+                          decoration: _inputDecoration(
+                            labelText: 'Email',
+                            icon: Icons.email_rounded,
                           ),
-                          validator: (value) {
-                            if (value?.isEmpty ?? true) {
-                              return "Please enter your email";
-                            }
-                            return null;
-                          },
+                          validator: (value) =>
+                              value?.isEmpty ?? true ? 'Please enter your email' : null,
                           onSaved: (value) => email = value,
                         ),
-                        SizedBox(height: 12),
-                        // Phone
+                        const SizedBox(height: 12),
                         TextFormField(
-                          decoration: InputDecoration(
-                            labelText: "Phone Number",
-                            prefixIcon: Icon(
-                              Icons.phone_rounded,
-                              color: Color(0xFF0D9488),
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Color(0xFF0D9488),
-                                width: 2,
-                              ),
-                            ),
+                          decoration: _inputDecoration(
+                            labelText: 'Phone Number',
+                            icon: Icons.phone_rounded,
                           ),
-                          validator: (value) {
-                            if (value?.isEmpty ?? true) {
-                              return "Please enter your phone number";
-                            }
-                            return null;
-                          },
+                          validator: (value) => value?.isEmpty ?? true
+                              ? 'Please enter your phone number'
+                              : null,
                           onSaved: (value) => phone = value,
                         ),
-                        SizedBox(height: 12),
-                        // Address
+                        const SizedBox(height: 12),
                         TextFormField(
-                          decoration: InputDecoration(
-                            labelText: "Street Address",
-                            prefixIcon: Icon(
-                              Icons.location_on_rounded,
-                              color: Color(0xFF0D9488),
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Color(0xFF0D9488),
-                                width: 2,
-                              ),
-                            ),
+                          decoration: _inputDecoration(
+                            labelText: 'Street Address',
+                            icon: Icons.location_on_rounded,
                           ),
-                          validator: (value) {
-                            if (value?.isEmpty ?? true) {
-                              return "Please enter your address";
-                            }
-                            return null;
-                          },
+                          validator: (value) =>
+                              value?.isEmpty ?? true ? 'Please enter your address' : null,
                           onSaved: (value) => address = value,
                         ),
-                        SizedBox(height: 12),
-                        // City and Zip Code
+                        const SizedBox(height: 12),
                         Row(
                           children: [
                             Expanded(
                               child: TextFormField(
-                                decoration: InputDecoration(
-                                  labelText: "City",
-                                  prefixIcon: Icon(
-                                    Icons.apartment_rounded,
-                                    color: Color(0xFF0D9488),
-                                  ),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    borderSide: BorderSide(
-                                      color: Colors.grey[300]!,
-                                    ),
-                                  ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    borderSide: BorderSide(
-                                      color: Color(0xFF0D9488),
-                                      width: 2,
-                                    ),
-                                  ),
+                                decoration: _inputDecoration(
+                                  labelText: 'City',
+                                  icon: Icons.apartment_rounded,
                                 ),
-                                validator: (value) {
-                                  if (value?.isEmpty ?? true) {
-                                    return "Required";
-                                  }
-                                  return null;
-                                },
+                                validator: (value) =>
+                                    value?.isEmpty ?? true ? 'Required' : null,
                                 onSaved: (value) => city = value,
                               ),
                             ),
-                            SizedBox(width: 12),
+                            const SizedBox(width: 12),
                             Expanded(
                               child: TextFormField(
-                                decoration: InputDecoration(
-                                  labelText: "Zip Code",
-                                  prefixIcon: Icon(
-                                    Icons.pin_rounded,
-                                    color: Color(0xFF0D9488),
-                                  ),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    borderSide: BorderSide(
-                                      color: Colors.grey[300]!,
-                                    ),
-                                  ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    borderSide: BorderSide(
-                                      color: Color(0xFF0D9488),
-                                      width: 2,
-                                    ),
-                                  ),
+                                decoration: _inputDecoration(
+                                  labelText: 'Zip Code',
+                                  icon: Icons.pin_rounded,
                                 ),
-                                validator: (value) {
-                                  if (value?.isEmpty ?? true) {
-                                    return "Required";
-                                  }
-                                  return null;
-                                },
+                                validator: (value) =>
+                                    value?.isEmpty ?? true ? 'Required' : null,
                                 onSaved: (value) => zipCode = value,
                               ),
                             ),
                           ],
                         ),
-                        SizedBox(height: 28),
-                        // Payment Method
-                        Text(
-                          "Payment Method",
+                        const SizedBox(height: 28),
+                        const Text(
+                          'Payment Method',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF134E4A),
                           ),
                         ),
-                        SizedBox(height: 12),
-                        // Payment Options
+                        const SizedBox(height: 12),
                         Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
@@ -277,138 +157,50 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                           child: Column(
                             children: [
-                              RadioListTile<String>(
-                                title: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.credit_card_rounded,
-                                      color: Color(0xFF0D9488),
-                                      size: 20,
-                                    ),
-                                    SizedBox(width: 12),
-                                    Text(
-                                      "Credit Card",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                value: 'card',
-                                groupValue: selectedPayment,
-                                onChanged: (value) {
-                                  setState(() => selectedPayment = value!);
-                                },
-                                activeColor: Color(0xFF0D9488),
-                              ),
-                              Divider(
-                                height: 1,
-                                color: Colors.grey[200],
-                              ),
-                              RadioListTile<String>(
-                                title: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.paypal_rounded,
-                                      color: Color(0xFF0D9488),
-                                      size: 20,
-                                    ),
-                                    SizedBox(width: 12),
-                                    Text(
-                                      "PayPal",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                value: 'paypal',
-                                groupValue: selectedPayment,
-                                onChanged: (value) {
-                                  setState(() => selectedPayment = value!);
-                                },
-                                activeColor: Color(0xFF0D9488),
-                              ),
-                              Divider(
-                                height: 1,
-                                color: Colors.grey[200],
-                              ),
-                              RadioListTile<String>(
-                                title: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.account_balance_wallet_rounded,
-                                      color: Color(0xFF0D9488),
-                                      size: 20,
-                                    ),
-                                    SizedBox(width: 12),
-                                    Text(
-                                      "Cash on Delivery",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                value: 'cod',
-                                groupValue: selectedPayment,
-                                onChanged: (value) {
-                                  setState(() => selectedPayment = value!);
-                                },
-                                activeColor: Color(0xFF0D9488),
+                              _paymentOption('card', 'Credit Card', Icons.credit_card_rounded),
+                              Divider(height: 1, color: Colors.grey[200]),
+                              _paymentOption('paypal', 'PayPal', Icons.paypal_rounded),
+                              Divider(height: 1, color: Colors.grey[200]),
+                              _paymentOption(
+                                'cod',
+                                'Cash on Delivery',
+                                Icons.account_balance_wallet_rounded,
                               ),
                             ],
                           ),
                         ),
-                        SizedBox(height: 28),
-                        // Promo Code
-                        Text(
-                          "Promo Code",
+                        const SizedBox(height: 28),
+                        const Text(
+                          'Promo Code',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF134E4A),
                           ),
                         ),
-                        SizedBox(height: 8),
+                        const SizedBox(height: 8),
                         TextField(
-                          decoration: InputDecoration(
-                            hintText: "Enter promo code",
-                            prefixIcon: Icon(
-                              Icons.local_offer_rounded,
-                              color: Color(0xFF0D9488),
-                            ),
+                          decoration: _inputDecoration(
+                            labelText: 'Enter promo code',
+                            icon: Icons.local_offer_rounded,
+                          ).copyWith(
                             suffixIcon: TextButton(
                               onPressed: () {},
-                              child: Text(
-                                "Apply",
+                              child: const Text(
+                                'Apply',
                                 style: TextStyle(
                                   color: Color(0xFF0D9488),
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                             ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Colors.grey[300]!,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: Color(0xFF0D9488),
-                                width: 2,
-                              ),
-                            ),
                           ),
                           onChanged: (value) => promoCode = value,
                         ),
-                        SizedBox(height: 28),
-                        // Terms & Conditions
+                        const SizedBox(height: 28),
                         CheckboxListTile(
                           title: Text(
-                            "I agree to the Terms & Conditions",
+                            'I agree to the Terms & Conditions',
                             style: TextStyle(
                               fontSize: 13,
                               color: Colors.grey[700],
@@ -418,15 +210,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           onChanged: (value) {
                             setState(() => agreeToTerms = value ?? false);
                           },
-                          activeColor: Color(0xFF0D9488),
+                          activeColor: const Color(0xFF0D9488),
                           controlAffinity: ListTileControlAffinity.leading,
                         ),
-                        SizedBox(height: 20),
+                        const SizedBox(height: 20),
                       ],
                     ),
                   ),
                 ),
-                // Order Summary
                 Container(
                   decoration: BoxDecoration(
                     color: Colors.grey[50],
@@ -437,15 +228,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       ),
                     ),
                   ),
-                  padding: EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      // Order Summary Header
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            "Order Summary",
+                          const Text(
+                            'Order Summary',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -453,7 +243,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             ),
                           ),
                           Text(
-                            "${cartProvider.items.length} items",
+                            '${cartProvider.items.length} items',
                             style: TextStyle(
                               fontSize: 14,
                               color: Colors.grey[600],
@@ -461,42 +251,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 16),
-                      // Subtotal
+                      const SizedBox(height: 16),
+                      _summaryRow('Subtotal', cartProvider.totalPrice),
+                      const SizedBox(height: 8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Subtotal",
+                            'Shipping',
                             style: TextStyle(
                               fontSize: 14,
                               color: Colors.grey[600],
                             ),
                           ),
-                          Text(
-                            "\$${cartProvider.totalPrice.toStringAsFixed(2)}",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF134E4A),
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8),
-                      // Shipping
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "Shipping",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey[600],
-                            ),
-                          ),
-                          Text(
-                            "Free",
+                          const Text(
+                            'Free',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
@@ -505,37 +274,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 8),
-                      // Tax
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "Tax (10%)",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey[600],
-                            ),
-                          ),
-                          Text(
-                            "\$${(cartProvider.totalPrice * 0.1).toStringAsFixed(2)}",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF134E4A),
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 12),
+                      const SizedBox(height: 8),
+                      _summaryRow('Tax (10%)', cartProvider.totalPrice * 0.1),
+                      const SizedBox(height: 12),
                       Divider(color: Colors.grey[300]),
-                      SizedBox(height: 12),
-                      // Grand Total
+                      const SizedBox(height: 12),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            "Total Amount",
+                          const Text(
+                            'Total Amount',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -543,8 +291,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             ),
                           ),
                           Text(
-                            "\$${(cartProvider.totalPrice * 1.1).toStringAsFixed(2)}",
-                            style: TextStyle(
+                            '\$${(cartProvider.totalPrice * 1.1).toStringAsFixed(2)}',
+                            style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                               color: Color(0xFF0D9488),
@@ -552,14 +300,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 16),
-                      // Place Order Button
+                      const SizedBox(height: 16),
                       Container(
                         width: double.infinity,
                         height: 56,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
-                          gradient: LinearGradient(
+                          gradient: const LinearGradient(
                             colors: [
                               Color(0xFF0D9488),
                               Color(0xFF06B6D4),
@@ -567,91 +314,40 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: Color(0xFF0D9488).withOpacity(0.4),
+                              color: const Color(0xFF0D9488).withOpacity(0.4),
                               blurRadius: 15,
-                              offset: Offset(0, 5),
+                              offset: const Offset(0, 5),
                             ),
                           ],
                         ),
                         child: Material(
                           color: Colors.transparent,
                           child: InkWell(
-                            onTap: agreeToTerms && cartProvider.items.isNotEmpty
-                                ? () {
-                                    if (_formKey.currentState!.validate()) {
-                                      _formKey.currentState!.save();
-                                      
-                                      // Generate Order ID
-                                      String orderId = 'ORD-${DateTime.now().millisecondsSinceEpoch}';
-                                      
-                                      // Convert CartItems to OrderItems
-                                      List<OrderItem> orderItems = cartProvider.items.map((cartItem) {
-                                        return OrderItem(
-                                          productId: cartItem.product.id.toString(),
-                                          productName: cartItem.product.name,
-                                          productImage: cartItem.product.imageUrl,
-                                          price: cartItem.product.price,
-                                          quantity: cartItem.quantity,
-                                        );
-                                      }).toList();
-                                      
-                                      // Calculate totals
-                                      double subtotal = cartProvider.totalPrice;
-                                      double shippingCost = 0; // Free shipping
-                                      double tax = subtotal * 0.1; // 10% tax
-                                      double total = subtotal + shippingCost + tax;
-                                      
-                                      // Create Order
-                                      Order order = Order(
-                                        orderId: orderId,
-                                        orderDate: DateTime.now(),
-                                        items: orderItems,
-                                        subtotal: subtotal,
-                                        tax: tax,
-                                        shippingCost: shippingCost,
-                                        total: total,
-                                        status: OrderStatus.pending,
-                                        shippingAddress: '$address, $city, $zipCode',
-                                        customerName: fullName ?? '',
-                                        customerEmail: email ?? '',
-                                        paymentMethod: _getPaymentMethodName(selectedPayment),
-                                        estimatedDelivery: DateTime.now().add(Duration(days: 5)),
-                                      );
-                                      
-                                      // Add order to OrderProvider
-                                      context.read<OrderProvider>().addOrder(order);
-                                      
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            "Order placed successfully! 🎉",
-                                          ),
-                                          backgroundColor: Colors.green,
-                                          duration: Duration(seconds: 2),
-                                        ),
-                                      );
-                                      Future.delayed(Duration(seconds: 2), () {
-                                        cartProvider.clearCart();
-                                        Navigator.pushNamedAndRemoveUntil(
-                                          context,
-                                          '/home',
-                                          (route) => false,
-                                        );
-                                      });
-                                    }
-                                  }
+                            onTap: agreeToTerms &&
+                                    cartProvider.items.isNotEmpty &&
+                                    !isSubmitting
+                                ? () => _placeOrder(context, cartProvider)
                                 : null,
                             borderRadius: BorderRadius.circular(12),
                             child: Center(
-                              child: Text(
-                                "PLACE ORDER",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                  letterSpacing: 1.2,
-                                ),
-                              ),
+                              child: isSubmitting
+                                  ? const SizedBox(
+                                      width: 22,
+                                      height: 22,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.5,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : const Text(
+                                      'PLACE ORDER',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16,
+                                        letterSpacing: 1.2,
+                                      ),
+                                    ),
                             ),
                           ),
                         ),
@@ -667,13 +363,155 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
+  Future<void> _placeOrder(BuildContext context, CartProvider cartProvider) async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    _formKey.currentState!.save();
+    setState(() => isSubmitting = true);
+    final orderProvider = context.read<OrderProvider>();
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+
+    try {
+      final order = await orderProvider.placeOrder(
+        customerName: fullName ?? '',
+        customerEmail: email ?? '',
+        customerPhone: phone ?? '',
+        shippingAddress: '$address, $city, $zipCode',
+        paymentMethod: _getPaymentMethodName(selectedPayment),
+        promoCode: promoCode,
+        cartItems: cartProvider.items,
+      );
+
+      String? cartWarning;
+      try {
+        await cartProvider.clearCart();
+      } catch (error) {
+        cartWarning =
+            'Order placed, but the cart could not be cleared locally: $error';
+      }
+
+      if (!mounted) {
+        return;
+      }
+
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            cartWarning ?? 'Order placed successfully: ${order.orderId}',
+          ),
+          backgroundColor: cartWarning == null ? Colors.green : Colors.orange,
+        ),
+      );
+
+      await navigator.pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => OrderDetailScreen(order: order),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(error.toString()),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => isSubmitting = false);
+      }
+    }
+  }
+
+  Widget _paymentOption(String value, String label, IconData icon) {
+    return RadioListTile<String>(
+      title: Row(
+        children: [
+          Icon(
+            icon,
+            color: const Color(0xFF0D9488),
+            size: 20,
+          ),
+          const SizedBox(width: 12),
+          Text(
+            label,
+            style: const TextStyle(
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
+      value: value,
+      groupValue: selectedPayment,
+      onChanged: (newValue) {
+        setState(() => selectedPayment = newValue!);
+      },
+      activeColor: const Color(0xFF0D9488),
+    );
+  }
+
+  InputDecoration _inputDecoration({
+    required String labelText,
+    required IconData icon,
+  }) {
+    return InputDecoration(
+      labelText: labelText,
+      prefixIcon: Icon(
+        icon,
+        color: const Color(0xFF0D9488),
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(
+          color: Colors.grey[300]!,
+        ),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(
+          color: Color(0xFF0D9488),
+          width: 2,
+        ),
+      ),
+    );
+  }
+
+  Widget _summaryRow(String label, double amount) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 14,
+            color: Colors.grey[600],
+          ),
+        ),
+        Text(
+          '\$${amount.toStringAsFixed(2)}',
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF134E4A),
+          ),
+        ),
+      ],
+    );
+  }
+
   String _getPaymentMethodName(String selectedPayment) {
     switch (selectedPayment) {
       case 'card':
         return 'Credit Card';
       case 'paypal':
         return 'PayPal';
-      case 'cash':
+      case 'cod':
         return 'Cash on Delivery';
       default:
         return 'Credit Card';

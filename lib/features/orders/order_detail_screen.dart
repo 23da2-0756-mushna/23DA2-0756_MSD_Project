@@ -234,6 +234,14 @@ class OrderDetailScreen extends StatelessWidget {
                 children: [
                   _buildSummaryRow('Subtotal', '\$${order.subtotal.toStringAsFixed(2)}'),
                   SizedBox(height: 8),
+                  if (order.discount > 0) ...[
+                    _buildSummaryRow(
+                      'Discount',
+                      '-\$${order.discount.toStringAsFixed(2)}',
+                      isGreen: true,
+                    ),
+                    SizedBox(height: 8),
+                  ],
                   _buildSummaryRow('Shipping', order.shippingCost == 0 ? 'Free' : '\$${order.shippingCost.toStringAsFixed(2)}', isGreen: order.shippingCost == 0),
                   SizedBox(height: 8),
                   _buildSummaryRow('Tax', '\$${order.tax.toStringAsFixed(2)}'),
@@ -299,6 +307,39 @@ class OrderDetailScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (order.promoCode != null && order.promoCode!.isNotEmpty) ...[
+                    SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.local_offer_outlined,
+                          color: Color(0xFF0D9488),
+                          size: 20,
+                        ),
+                        SizedBox(width: 12),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Promo Code',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                            Text(
+                              order.promoCode!,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.black87,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
