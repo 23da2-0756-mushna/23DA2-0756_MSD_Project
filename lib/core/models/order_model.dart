@@ -7,11 +7,30 @@ enum OrderStatus {
   delivered,
 }
 
+OrderStatus orderStatusFromString(String? value) {
+  switch (value) {
+    case 'confirmed':
+      return OrderStatus.confirmed;
+    case 'processing':
+      return OrderStatus.processing;
+    case 'shipped':
+      return OrderStatus.shipped;
+    case 'inTransit':
+      return OrderStatus.inTransit;
+    case 'delivered':
+      return OrderStatus.delivered;
+    case 'pending':
+    default:
+      return OrderStatus.pending;
+  }
+}
+
 class Order {
   final String orderId;
   final DateTime orderDate;
   final List<OrderItem> items;
   final double subtotal;
+  final double discount;
   final double tax;
   final double shippingCost;
   final double total;
@@ -19,7 +38,9 @@ class Order {
   final String shippingAddress;
   final String customerName;
   final String customerEmail;
+  final String customerPhone;
   final String paymentMethod;
+  final String? promoCode;
   final DateTime? estimatedDelivery;
 
   Order({
@@ -27,6 +48,7 @@ class Order {
     required this.orderDate,
     required this.items,
     required this.subtotal,
+    required this.discount,
     required this.tax,
     required this.shippingCost,
     required this.total,
@@ -34,9 +56,36 @@ class Order {
     required this.shippingAddress,
     required this.customerName,
     required this.customerEmail,
+    required this.customerPhone,
     required this.paymentMethod,
+    this.promoCode,
     this.estimatedDelivery,
   });
+
+  factory Order.fromJson(Map<String, dynamic> json) {
+    return Order(
+      orderId: json['orderId']?.toString() ?? '',
+      orderDate: DateTime.parse(json['orderDate'].toString()),
+      items: (json['items'] as List<dynamic>)
+          .map((item) => OrderItem.fromJson(Map<String, dynamic>.from(item as Map)))
+          .toList(),
+      subtotal: (json['subtotal'] as num).toDouble(),
+      discount: ((json['discount'] ?? 0) as num).toDouble(),
+      tax: (json['tax'] as num).toDouble(),
+      shippingCost: (json['shippingCost'] as num).toDouble(),
+      total: (json['total'] as num).toDouble(),
+      status: orderStatusFromString(json['status']?.toString()),
+      shippingAddress: json['shippingAddress']?.toString() ?? '',
+      customerName: json['customerName']?.toString() ?? '',
+      customerEmail: json['customerEmail']?.toString() ?? '',
+      customerPhone: json['customerPhone']?.toString() ?? '',
+      paymentMethod: json['paymentMethod']?.toString() ?? '',
+      promoCode: json['promoCode']?.toString(),
+      estimatedDelivery: json['estimatedDelivery'] == null
+          ? null
+          : DateTime.tryParse(json['estimatedDelivery'].toString()),
+    );
+  }
 
   String getStatusText() {
     switch (status) {
@@ -87,6 +136,26 @@ class OrderItem {
     required this.price,
     required this.quantity,
   });
+
+  factory OrderItem.fromJson(Map<String, dynamic> json) {
+    return OrderItem(
+      productId: json['productId']?.toString() ?? '',
+      productName: json['productName']?.toString() ?? '',
+      productImage: json['productImage']?.toString() ?? '',
+      price: (json['price'] as num).toDouble(),
+      quantity: (json['quantity'] as num).toInt(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'productId': productId,
+      'productName': productName,
+      'productImage': productImage,
+      'price': price,
+      'quantity': quantity,
+    };
+  }
 
   double get total => price * quantity;
 }

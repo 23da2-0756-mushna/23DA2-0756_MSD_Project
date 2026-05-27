@@ -1,11 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/models/order_model.dart';
 import '../../core/providers/order_provider.dart';
 import 'order_detail_screen.dart';
 
-class TrackOrdersScreen extends StatelessWidget {
+class TrackOrdersScreen extends StatefulWidget {
   const TrackOrdersScreen({super.key});
+
+  @override
+  State<TrackOrdersScreen> createState() => _TrackOrdersScreenState();
+}
+
+class _TrackOrdersScreenState extends State<TrackOrdersScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<OrderProvider>().loadOrders();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,15 +33,15 @@ class TrackOrdersScreen extends StatelessWidget {
             backgroundColor: Colors.white,
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [Color(0xFF0D9488), Color(0xFF06B6D4)],
                   ),
                 ),
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: 16.0),
+                child: const Padding(
+                  padding: EdgeInsets.only(bottom: 16),
                   child: Align(
                     alignment: Alignment.bottomCenter,
                     child: Text(
@@ -45,6 +59,37 @@ class TrackOrdersScreen extends StatelessWidget {
           ),
           Consumer<OrderProvider>(
             builder: (context, orderProvider, child) {
+              if (orderProvider.isLoading) {
+                return const SliverFillRemaining(
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+
+              if (orderProvider.error != null) {
+                return SliverFillRemaining(
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            orderProvider.error!,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton(
+                            onPressed: () =>
+                                context.read<OrderProvider>().loadOrders(),
+                            child: const Text('Retry'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }
+
               if (orderProvider.orders.isEmpty) {
                 return SliverFillRemaining(
                   child: Center(
@@ -56,7 +101,7 @@ class TrackOrdersScreen extends StatelessWidget {
                           size: 80,
                           color: Colors.grey[300],
                         ),
-                        SizedBox(height: 16),
+                        const SizedBox(height: 16),
                         Text(
                           'No orders yet',
                           style: TextStyle(
@@ -65,7 +110,7 @@ class TrackOrdersScreen extends StatelessWidget {
                             color: Colors.grey[600],
                           ),
                         ),
-                        SizedBox(height: 8),
+                        const SizedBox(height: 8),
                         Text(
                           'Start shopping to create your first order',
                           style: TextStyle(
@@ -73,12 +118,12 @@ class TrackOrdersScreen extends StatelessWidget {
                             color: Colors.grey[500],
                           ),
                         ),
-                        SizedBox(height: 24),
+                        const SizedBox(height: 24),
                         ElevatedButton(
                           onPressed: () => Navigator.pop(context),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Color(0xFF0D9488),
-                            padding: EdgeInsets.symmetric(
+                            backgroundColor: const Color(0xFF0D9488),
+                            padding: const EdgeInsets.symmetric(
                               horizontal: 32,
                               vertical: 12,
                             ),
@@ -87,7 +132,7 @@ class TrackOrdersScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: Text(
+                          child: const Text(
                             'Continue Shopping',
                             style: TextStyle(
                               color: Colors.white,
@@ -103,7 +148,7 @@ class TrackOrdersScreen extends StatelessWidget {
               }
 
               return SliverPadding(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate(
                     (context, index) {
@@ -113,14 +158,13 @@ class TrackOrdersScreen extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  OrderDetailScreen(order: order),
+                              builder: (context) => OrderDetailScreen(order: order),
                             ),
                           );
                         },
                         child: Container(
-                          margin: EdgeInsets.only(bottom: 16),
-                          padding: EdgeInsets.all(16),
+                          margin: const EdgeInsets.only(bottom: 16),
+                          padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
@@ -132,7 +176,7 @@ class TrackOrdersScreen extends StatelessWidget {
                               BoxShadow(
                                 color: Colors.black.withOpacity(0.05),
                                 blurRadius: 8,
-                                offset: Offset(0, 2),
+                                offset: const Offset(0, 2),
                               ),
                             ],
                           ),
@@ -140,22 +184,20 @@ class TrackOrdersScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'Order #${order.orderId}',
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,
                                           color: Colors.black87,
                                         ),
                                       ),
-                                      SizedBox(height: 4),
+                                      const SizedBox(height: 4),
                                       Text(
                                         'Placed on ${order.orderDate.toString().split(' ')[0]}',
                                         style: TextStyle(
@@ -166,13 +208,13 @@ class TrackOrdersScreen extends StatelessWidget {
                                     ],
                                   ),
                                   Container(
-                                    padding: EdgeInsets.symmetric(
+                                    padding: const EdgeInsets.symmetric(
                                       horizontal: 12,
                                       vertical: 6,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: _getStatusColor(order.status)
-                                          .withOpacity(0.2),
+                                      color:
+                                          _getStatusColor(order.status).withOpacity(0.2),
                                       borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(
@@ -186,16 +228,14 @@ class TrackOrdersScreen extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              SizedBox(height: 12),
+                              const SizedBox(height: 12),
                               Divider(height: 1, color: Colors.grey[200]),
-                              SizedBox(height: 12),
+                              const SizedBox(height: 12),
                               Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'Items',
@@ -206,7 +246,7 @@ class TrackOrdersScreen extends StatelessWidget {
                                       ),
                                       Text(
                                         '${order.items.length} item${order.items.length > 1 ? 's' : ''}',
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
                                           color: Colors.black87,
@@ -226,7 +266,7 @@ class TrackOrdersScreen extends StatelessWidget {
                                       ),
                                       Text(
                                         '\$${order.total.toStringAsFixed(2)}',
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.bold,
                                           color: Color(0xFF0D9488),
@@ -236,19 +276,19 @@ class TrackOrdersScreen extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              SizedBox(height: 12),
+                              const SizedBox(height: 12),
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(6),
                                 child: LinearProgressIndicator(
                                   value: order.getStatusProgress(),
                                   minHeight: 4,
                                   backgroundColor: Colors.grey[300],
-                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                  valueColor: const AlwaysStoppedAnimation<Color>(
                                     Color(0xFF0D9488),
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 12),
+                              const SizedBox(height: 12),
                               if (order.estimatedDelivery != null)
                                 Row(
                                   children: [
@@ -257,7 +297,7 @@ class TrackOrdersScreen extends StatelessWidget {
                                       size: 16,
                                       color: Colors.grey[600],
                                     ),
-                                    SizedBox(width: 8),
+                                    const SizedBox(width: 8),
                                     Text(
                                       'Est. Delivery: ${order.estimatedDelivery.toString().split(' ')[0]}',
                                       style: TextStyle(

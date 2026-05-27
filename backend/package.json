@@ -1,0 +1,21 @@
+{
+  "name": "fashion-store-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Starter backend API for the Flutter fashion store app",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed:firestore": "node src/seed-firestore.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.4.0",
+    "firebase-functions": "^6.1.0"
+  }
+}

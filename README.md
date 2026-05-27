@@ -136,6 +136,35 @@ lib/
    flutter build ios --release
    ```
 
+## Firebase Backend Setup
+
+The repository now includes Firebase CLI files for deploying `backend/` as
+Cloud Functions with Firestore.
+
+1. Create a Firebase project in the Firebase Console, because your current CLI
+   account does not have one yet.
+2. From the repo root, connect this repo to that project:
+   ```bash
+   firebase use --add
+   ```
+3. Install backend dependencies:
+   ```bash
+   cd backend
+   npm install
+   ```
+4. Deploy the backend:
+   ```bash
+   cd ..
+   firebase deploy --only functions,firestore
+   ```
+
+For local backend development without Firebase deployment:
+
+```bash
+cd backend
+npm run dev
+```
+
 ## 📋 Sample Data
 
 The application comes with 6 pre-loaded sample products:
