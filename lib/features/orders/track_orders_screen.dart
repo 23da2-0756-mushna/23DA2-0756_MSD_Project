@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/models/order_model.dart';
 import '../../core/providers/order_provider.dart';
+import '../../core/theme/app_colors.dart';
 import 'order_detail_screen.dart';
 
 class TrackOrdersScreen extends StatefulWidget {
@@ -37,7 +38,7 @@ class _TrackOrdersScreenState extends State<TrackOrdersScreen> {
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF0D9488), Color(0xFF06B6D4)],
+                    colors: AppColors.goldCtaGradient,
                   ),
                 ),
                 child: const Padding(
@@ -122,7 +123,7 @@ class _TrackOrdersScreenState extends State<TrackOrdersScreen> {
                         ElevatedButton(
                           onPressed: () => Navigator.pop(context),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF0D9488),
+                            backgroundColor: AppColors.goldAccent,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 32,
                               vertical: 12,
@@ -269,7 +270,7 @@ class _TrackOrdersScreenState extends State<TrackOrdersScreen> {
                                         style: const TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.bold,
-                                          color: Color(0xFF0D9488),
+                                          color: AppColors.goldAccent,
                                         ),
                                       ),
                                     ],
@@ -284,7 +285,7 @@ class _TrackOrdersScreenState extends State<TrackOrdersScreen> {
                                   minHeight: 4,
                                   backgroundColor: Colors.grey[300],
                                   valueColor: const AlwaysStoppedAnimation<Color>(
-                                    Color(0xFF0D9488),
+                                    AppColors.goldAccent,
                                   ),
                                 ),
                               ),

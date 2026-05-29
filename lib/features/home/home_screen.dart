@@ -4,6 +4,8 @@ import 'package:fashion_store_app/core/models/product_model.dart';
 import 'package:fashion_store_app/core/providers/cart_provider.dart';
 import 'package:fashion_store_app/core/providers/product_provider.dart';
 import 'package:fashion_store_app/core/providers/session_provider.dart';
+import 'package:fashion_store_app/core/theme/app_colors.dart';
+import 'package:fashion_store_app/core/widgets/product_image.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -43,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 floating: false,
                 pinned: true,
                 backgroundColor: Colors.white,
-                foregroundColor: const Color(0xFF2D1B2E),
+                foregroundColor: AppColors.purpleText,
                 flexibleSpace: FlexibleSpaceBar(
                   background: Container(
                     decoration: BoxDecoration(
@@ -51,8 +53,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          const Color(0xFF0F172A).withOpacity(0.95),
-                          const Color(0xFF134E4A).withOpacity(0.95),
+                          AppColors.navyPrimary.withOpacity(0.95),
+                          AppColors.navyDark.withOpacity(0.95),
                         ],
                       ),
                     ),
@@ -214,7 +216,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         hintText: 'Search for products...',
                         prefixIcon: const Icon(
                           Icons.search_rounded,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.navyDark,
                         ),
                         suffixIcon: IconButton(
                           onPressed: () {
@@ -224,7 +226,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           },
                           icon: const Icon(
                             Icons.tune_rounded,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.navyDark,
                           ),
                         ),
                         border: OutlineInputBorder(
@@ -266,7 +268,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               decoration: BoxDecoration(
                                 color: isSelected
-                                    ? const Color(0xFF0D9488)
+                                    ? AppColors.goldAccent
                                     : Colors.grey[200],
                                 borderRadius: BorderRadius.circular(12),
                               ),
@@ -368,28 +370,15 @@ class ProductGridCard extends StatelessWidget {
             children: [
               Expanded(
                 flex: 3,
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(16),
-                      topRight: Radius.circular(16),
-                    ),
-                    color: const Color(0xFFF5F5F5),
-                    image: DecorationImage(
-                      image: NetworkImage(product.imageUrl),
-                      fit: BoxFit.cover,
-                      onError: (_, __) {},
-                    ),
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(16),
+                    topRight: Radius.circular(16),
                   ),
                   child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      Center(
-                        child: Icon(
-                          Icons.shopping_bag_rounded,
-                          size: 60,
-                          color: const Color(0xFF0D9488).withOpacity(0.5),
-                        ),
-                      ),
+                      ProductImage(imageUrl: product.imageUrl),
                       const Positioned(
                         top: 8,
                         right: 8,
@@ -437,7 +426,7 @@ class ProductGridCard extends StatelessWidget {
                             style: const TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 13,
-                              color: Color(0xFF2D1B2E),
+                              color: AppColors.purpleText,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -452,7 +441,7 @@ class ProductGridCard extends StatelessWidget {
                                     Icons.star_rounded,
                                     size: 12,
                                     color: i < product.rating.toInt()
-                                        ? const Color(0xFF0D9488)
+                                        ? AppColors.goldAccent
                                         : Colors.grey[300],
                                   ),
                                 ),
@@ -477,7 +466,7 @@ class ProductGridCard extends StatelessWidget {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
-                              color: Color(0xFF0D9488),
+                              color: AppColors.goldAccent,
                             ),
                           ),
                           GestureDetector(
@@ -502,7 +491,7 @@ class ProductGridCard extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                   content: Text('Added to cart'),
-                                  backgroundColor: Color(0xFF0D9488),
+                                  backgroundColor: AppColors.goldAccent,
                                   duration: Duration(milliseconds: 800),
                                 ),
                               );
@@ -510,13 +499,13 @@ class ProductGridCard extends StatelessWidget {
                             child: Container(
                               padding: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF0D9488).withOpacity(0.2),
+                                color: AppColors.goldAccent.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Icon(
                                 Icons.add_rounded,
                                 size: 14,
-                                color: Color(0xFF0D9488),
+                                color: AppColors.goldAccent,
                               ),
                             ),
                           ),
@@ -543,7 +532,7 @@ class _CircleIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: const BoxDecoration(
-        color: Color(0xFF0D9488),
+        color: AppColors.goldAccent,
         shape: BoxShape.circle,
       ),
       child: Padding(

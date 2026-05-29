@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fashion_store_app/core/providers/product_provider.dart';
+import 'package:fashion_store_app/core/theme/app_colors.dart';
 
 import '../home/home_screen.dart';
 
@@ -51,7 +52,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 floating: false,
                 pinned: true,
                 backgroundColor: Colors.white,
-                foregroundColor: const Color(0xFF134E4A),
+                foregroundColor: AppColors.navyDark,
                 flexibleSpace: FlexibleSpaceBar(
                   background: Container(
                     decoration: BoxDecoration(
@@ -59,8 +60,8 @@ class _ProductListScreenState extends State<ProductListScreen> {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          const Color(0xFF0F172A).withOpacity(0.95),
-                          const Color(0xFF134E4A).withOpacity(0.95),
+                          AppColors.navyPrimary.withOpacity(0.95),
+                          AppColors.navyDark.withOpacity(0.95),
                         ],
                       ),
                     ),

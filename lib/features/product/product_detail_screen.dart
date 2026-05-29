@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fashion_store_app/core/models/product_model.dart';
 import 'package:fashion_store_app/core/providers/cart_provider.dart';
+import 'package:fashion_store_app/core/theme/app_colors.dart';
+import 'package:fashion_store_app/core/widgets/product_image.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final Product? product;
@@ -38,7 +40,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        foregroundColor: Color(0xFF134E4A),
+        foregroundColor: AppColors.navyDark,
         elevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios_rounded),
@@ -60,28 +62,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Product Image Section
-            Container(
-              width: double.infinity,
-              height: 350,
-              decoration: BoxDecoration(
-                color: Color(0xFFF5F5F5),
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(30),
-                  bottomRight: Radius.circular(30),
-                ),
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(30),
+                bottomRight: Radius.circular(30),
               ),
-              child: Image.network(
-                product.imageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Center(
-                    child: Icon(
-                      Icons.shopping_bag_rounded,
-                      size: 100,
-                      color: Color(0xFF0D9488).withOpacity(0.5),
-                    ),
-                  );
-                },
+              child: SizedBox(
+                width: double.infinity,
+                height: 350,
+                child: ProductImage(imageUrl: product.imageUrl),
               ),
             ),
             // Product Details Section
@@ -94,13 +83,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: Color(0xFF0D9488).withOpacity(0.2),
+                      color: AppColors.goldAccent.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       product.category,
                       style: TextStyle(
-                        color: Color(0xFF0D9488),
+                        color: AppColors.goldAccent,
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                       ),
@@ -113,7 +102,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF134E4A),
+                      color: AppColors.navyDark,
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -128,7 +117,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             Icons.star_rounded,
                             size: 18,
                             color: i < product.rating.toInt()
-                                ? Color(0xFF0D9488)
+                                ? AppColors.goldAccent
                                 : Colors.grey[300],
                           ),
                         ),
@@ -139,7 +128,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 14,
-                          color: Color(0xFF134E4A),
+                          color: AppColors.navyDark,
                         ),
                       ),
                       SizedBox(width: 4),
@@ -173,7 +162,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             style: TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF0D9488),
+                              color: AppColors.goldAccent,
                             ),
                           ),
                         ],
@@ -192,7 +181,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             IconButton(
                               icon: Icon(
                                 Icons.remove_rounded,
-                                color: Color(0xFF0D9488),
+                                color: AppColors.goldAccent,
                                 size: 20,
                               ),
                               onPressed: () {
@@ -216,7 +205,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             IconButton(
                               icon: Icon(
                                 Icons.add_rounded,
-                                color: Color(0xFF0D9488),
+                                color: AppColors.goldAccent,
                                 size: 20,
                               ),
                               onPressed: () {
@@ -235,7 +224,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF134E4A),
+                      color: AppColors.navyDark,
                     ),
                   ),
                   SizedBox(height: 8),
@@ -258,13 +247,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       borderRadius: BorderRadius.circular(15),
                       gradient: LinearGradient(
                         colors: [
-                          Color(0xFF0D9488),
-                          Color(0xFF06B6D4),
+                          AppColors.goldAccent,
+                          AppColors.goldDark,
                         ],
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Color(0xFF0D9488).withOpacity(0.4),
+                          color: AppColors.goldAccent.withOpacity(0.4),
                           blurRadius: 20,
                           offset: Offset(0, 10),
                         ),
@@ -298,7 +287,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               content: Text(
                                 "Added $quantity ${product.name} to cart",
                               ),
-                              backgroundColor: Color(0xFF0D9488),
+                              backgroundColor: AppColors.goldAccent,
                               duration: Duration(seconds: 2),
                             ),
                           );
@@ -326,7 +315,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(15),
                       border: Border.all(
-                        color: Color(0xFF0D9488),
+                        color: AppColors.goldAccent,
                         width: 2,
                       ),
                     ),
@@ -362,7 +351,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF0D9488),
+                              color: AppColors.goldAccent,
                               letterSpacing: 1.5,
                             ),
                           ),

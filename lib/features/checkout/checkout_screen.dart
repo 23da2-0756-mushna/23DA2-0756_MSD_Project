@@ -4,6 +4,8 @@ import 'package:fashion_store_app/core/providers/cart_provider.dart';
 import 'package:fashion_store_app/core/providers/order_provider.dart';
 import 'package:fashion_store_app/core/providers/session_provider.dart';
 
+import 'package:fashion_store_app/core/theme/app_colors.dart';
+
 import '../orders/order_detail_screen.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -34,14 +36,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF134E4A),
+        foregroundColor: AppColors.navyDark,
         elevation: 0,
         title: const Text(
           'Checkout',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF134E4A),
+            color: AppColors.navyDark,
           ),
         ),
         centerTitle: false,
@@ -63,7 +65,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF134E4A),
+                            color: AppColors.navyDark,
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -143,7 +145,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF134E4A),
+                            color: AppColors.navyDark,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -175,7 +177,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF134E4A),
+                            color: AppColors.navyDark,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -189,7 +191,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               child: const Text(
                                 'Apply',
                                 style: TextStyle(
-                                  color: Color(0xFF0D9488),
+                                  color: AppColors.goldAccent,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -210,7 +212,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           onChanged: (value) {
                             setState(() => agreeToTerms = value ?? false);
                           },
-                          activeColor: const Color(0xFF0D9488),
+                          activeColor: AppColors.goldAccent,
                           controlAffinity: ListTileControlAffinity.leading,
                         ),
                         const SizedBox(height: 20),
@@ -239,7 +241,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF134E4A),
+                              color: AppColors.navyDark,
                             ),
                           ),
                           Text(
@@ -287,7 +289,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF134E4A),
+                              color: AppColors.navyDark,
                             ),
                           ),
                           Text(
@@ -295,7 +297,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF0D9488),
+                              color: AppColors.goldAccent,
                             ),
                           ),
                         ],
@@ -308,13 +310,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           borderRadius: BorderRadius.circular(12),
                           gradient: const LinearGradient(
                             colors: [
-                              Color(0xFF0D9488),
-                              Color(0xFF06B6D4),
+                              AppColors.goldAccent,
+                              AppColors.goldDark,
                             ],
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF0D9488).withOpacity(0.4),
+                              color: AppColors.goldAccent.withOpacity(0.4),
                               blurRadius: 15,
                               offset: const Offset(0, 5),
                             ),
@@ -435,7 +437,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         children: [
           Icon(
             icon,
-            color: const Color(0xFF0D9488),
+            color: AppColors.goldAccent,
             size: 20,
           ),
           const SizedBox(width: 12),
@@ -452,7 +454,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       onChanged: (newValue) {
         setState(() => selectedPayment = newValue!);
       },
-      activeColor: const Color(0xFF0D9488),
+      activeColor: AppColors.goldAccent,
     );
   }
 
@@ -464,7 +466,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       labelText: labelText,
       prefixIcon: Icon(
         icon,
-        color: const Color(0xFF0D9488),
+        color: AppColors.goldAccent,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -475,7 +477,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(
-          color: Color(0xFF0D9488),
+          color: AppColors.goldAccent,
           width: 2,
         ),
       ),
@@ -498,7 +500,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
-            color: Color(0xFF134E4A),
+            color: AppColors.navyDark,
           ),
         ),
       ],

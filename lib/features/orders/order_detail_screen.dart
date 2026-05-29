@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/models/order_model.dart';
+import '../../core/theme/app_colors.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   final Order order;
@@ -36,7 +37,7 @@ class OrderDetailScreen extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF0D9488), Color(0xFF06B6D4)],
+                  colors: [AppColors.goldAccent, AppColors.goldDark],
                 ),
               ),
               child: Column(
@@ -80,7 +81,7 @@ class OrderDetailScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0D9488),
+                            color: AppColors.goldAccent,
                           ),
                         ),
                       ),
@@ -113,7 +114,7 @@ class OrderDetailScreen extends StatelessWidget {
                       minHeight: 6,
                       backgroundColor: Colors.grey[300],
                       valueColor: AlwaysStoppedAnimation<Color>(
-                        Color(0xFF0D9488),
+                        AppColors.goldAccent,
                       ),
                     ),
                   ),
@@ -135,7 +136,7 @@ class OrderDetailScreen extends StatelessWidget {
                   Row(
                     children: [
                       Icon(Icons.local_shipping_outlined,
-                          color: Color(0xFF0D9488)),
+                          color: AppColors.goldAccent),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -169,7 +170,7 @@ class OrderDetailScreen extends StatelessWidget {
                   Row(
                     children: [
                       Icon(Icons.location_on_outlined,
-                          color: Color(0xFF0D9488)),
+                          color: AppColors.goldAccent),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -281,7 +282,7 @@ class OrderDetailScreen extends StatelessWidget {
                     children: [
                       Icon(
                         _getPaymentIcon(order.paymentMethod),
-                        color: Color(0xFF0D9488),
+                        color: AppColors.goldAccent,
                         size: 20,
                       ),
                       SizedBox(width: 12),
@@ -313,7 +314,7 @@ class OrderDetailScreen extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.local_offer_outlined,
-                          color: Color(0xFF0D9488),
+                          color: AppColors.goldAccent,
                           size: 20,
                         ),
                         SizedBox(width: 12),
@@ -368,7 +369,7 @@ class OrderDetailScreen extends StatelessWidget {
                   Row(
                     children: [
                       Icon(Icons.person_outline,
-                          color: Color(0xFF0D9488), size: 20),
+                          color: AppColors.goldAccent, size: 20),
                       SizedBox(width: 12),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -396,7 +397,7 @@ class OrderDetailScreen extends StatelessWidget {
                   Row(
                     children: [
                       Icon(Icons.email_outlined,
-                          color: Color(0xFF0D9488), size: 20),
+                          color: AppColors.goldAccent, size: 20),
                       SizedBox(width: 12),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -455,7 +456,7 @@ class OrderDetailScreen extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isActive ? Color(0xFF0D9488) : Colors.grey[300],
+                color: isActive ? AppColors.goldAccent : Colors.grey[300],
               ),
               child: Center(
                 child: Icon(
@@ -544,7 +545,7 @@ class OrderDetailScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0D9488),
+                  color: AppColors.goldAccent,
                 ),
               ),
               SizedBox(height: 4),
@@ -586,7 +587,7 @@ class OrderDetailScreen extends StatelessWidget {
             fontSize: 13,
             fontWeight: isBold ? FontWeight.bold : FontWeight.w500,
             color: isPink
-                ? Color(0xFF0D9488)
+                ? AppColors.goldAccent
                 : isGreen
                     ? Colors.green
                     : Colors.black87,

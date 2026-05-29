@@ -5,6 +5,7 @@ import '../../core/providers/cart_provider.dart';
 import '../../core/providers/order_provider.dart';
 import '../../core/providers/session_provider.dart';
 import '../../core/services/api_service.dart';
+import '../../core/theme/app_colors.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -107,10 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFF0A0A0A),
-              Color(0xFF1A1A1A),
-            ],
+            colors: AppColors.loginBackdropGradient,
           ),
         ),
         child: SingleChildScrollView(
@@ -125,10 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
-                      colors: [
-                        Color(0xFFC0C0C0),
-                        Color(0xFFBBBBBB),
-                      ],
+                      colors: AppColors.goldCtaGradient,
                     ),
                   ),
                   child: const Icon(
@@ -163,7 +158,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(15),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFC0C0C0).withOpacity(0.3),
+                          color: AppColors.goldAccent.withOpacity(0.3),
                           blurRadius: 15,
                           offset: const Offset(0, 5),
                         ),
@@ -174,10 +169,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: const Color(0xFF1F2E45),
+                        fillColor: AppColors.navyInput,
                         prefixIcon: const Icon(
                           Icons.person_rounded,
-                          color: Color(0xFFC0C0C0),
+                          color: AppColors.goldAccent,
                         ),
                         labelText: 'Full Name',
                         labelStyle: TextStyle(
@@ -201,7 +196,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     borderRadius: BorderRadius.circular(15),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFC0C0C0).withOpacity(0.3),
+                        color: AppColors.goldAccent.withOpacity(0.3),
                         blurRadius: 15,
                         offset: const Offset(0, 5),
                       ),
@@ -212,10 +207,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
                       filled: true,
-                      fillColor: const Color(0xFF1F2E45),
+                      fillColor: AppColors.navyInput,
                       prefixIcon: const Icon(
                         Icons.email_rounded,
-                        color: Color(0xFFC0C0C0),
+                        color: AppColors.goldAccent,
                       ),
                       labelText: 'Email',
                       labelStyle: TextStyle(
@@ -239,7 +234,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     borderRadius: BorderRadius.circular(15),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFC0C0C0).withOpacity(0.3),
+                        color: AppColors.goldAccent.withOpacity(0.3),
                         blurRadius: 15,
                         offset: const Offset(0, 5),
                       ),
@@ -251,10 +246,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     obscureText: !_isPasswordVisible,
                     decoration: InputDecoration(
                       filled: true,
-                      fillColor: const Color(0xFF1F2E45),
+                      fillColor: AppColors.navyInput,
                       prefixIcon: const Icon(
                         Icons.lock_rounded,
-                        color: Color(0xFFC0C0C0),
+                        color: AppColors.goldAccent,
                       ),
                       suffixIcon: GestureDetector(
                         onTap: () {
@@ -266,7 +261,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           _isPasswordVisible
                               ? Icons.visibility_rounded
                               : Icons.visibility_off_rounded,
-                          color: const Color(0xFFC0C0C0),
+                          color: AppColors.goldAccent,
                         ),
                       ),
                       labelText: 'Password',
@@ -292,13 +287,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     borderRadius: BorderRadius.circular(15),
                     gradient: const LinearGradient(
                       colors: [
-                        Color(0xFFC0C0C0),
-                        Color(0xFFBBBBBB),
+                        AppColors.goldAccent,
+                        AppColors.goldDark,
                       ],
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFC0C0C0).withOpacity(0.4),
+                        color: AppColors.goldAccent.withOpacity(0.4),
                         blurRadius: 20,
                         offset: const Offset(0, 10),
                       ),
@@ -346,7 +341,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ? 'Already have an account? Login'
                         : 'Need an account? Register',
                     style: const TextStyle(
-                      color: Color(0xFFC0C0C0),
+                      color: AppColors.goldAccent,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

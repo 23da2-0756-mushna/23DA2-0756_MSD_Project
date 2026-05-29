@@ -48,10 +48,18 @@ This is a customer-side fashion e-commerce mobile application built with Flutter
 ## 🎨 Design System
 
 ### Color Palette
-- **Primary**: #E91E63 (Pink/Magenta) - Main CTA and highlights
-- **Secondary**: #2D1B2E (Dark Purple) - Text and headers
-- **Accent**: #C2185B (Darker Pink) - Gradients and states
-- **Background**: #F5F5F5, #FFFFFF
+
+See **[docs/COLORS.md](docs/COLORS.md)** and **`lib/core/theme/app_colors.dart`**.
+
+| Token | Hex | Role |
+|-------|-----|------|
+| Navy Primary | `#1A2A4E` | Theme seed, hero gradients, input focus |
+| Navy Dark | `#0F1925` | Titles, dark gradients |
+| Purple Text | `#2D1B2E` | App bar & product titles |
+| Gold Accent | `#D4A574` | CTAs, prices, stars, progress |
+| Gold Dark | `#C89850` | Gradient end with gold |
+| Surface Light | `#F5F5F5` | Image placeholders |
+| Text Dark / Medium | `#424242` / `#626262` | Body copy (theme) |
 
 ### Typography
 - Display Large: 32px Bold
@@ -72,7 +80,12 @@ This is a customer-side fashion e-commerce mobile application built with Flutter
 lib/
 ├── core/
 │   ├── models/
-│   │   ├── product_model.dart          # Product data model (6 sample products)
+│   │   ├── product_model.dart          # Product data model
+│   ├── theme/
+│   │   ├── app_colors.dart             # Brand color tokens
+│   │   └── app_theme.dart              # ThemeData
+│   ├── widgets/
+│   │   └── product_image.dart          # Asset + network product photos
 │   │   ├── cart_item_model.dart        # Cart item structure
 │   │   └── order_model.dart            # Order data model
 │   └── providers/

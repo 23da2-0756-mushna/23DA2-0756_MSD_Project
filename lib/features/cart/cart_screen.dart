@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fashion_store_app/core/providers/cart_provider.dart';
+import 'package:fashion_store_app/core/theme/app_colors.dart';
+import 'package:fashion_store_app/core/widgets/product_image.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -11,14 +13,14 @@ class CartScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        foregroundColor: Color(0xFF134E4A),
+        foregroundColor: AppColors.navyDark,
         elevation: 0,
         title: Text(
           "My Cart",
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF134E4A),
+            color: AppColors.navyDark,
           ),
         ),
         centerTitle: false,
@@ -85,8 +87,8 @@ class CartScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          Color(0xFF0D9488),
-                          Color(0xFF06B6D4),
+                          AppColors.goldAccent,
+                          AppColors.goldDark,
                         ],
                       ),
                       borderRadius: BorderRadius.circular(12),
@@ -148,7 +150,7 @@ class CartScreen extends StatelessWidget {
                               "Remove Item",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF134E4A),
+                                color: AppColors.navyDark,
                               ),
                             ),
                             content: Text(
@@ -163,7 +165,7 @@ class CartScreen extends StatelessWidget {
                                 child: Text(
                                   "Cancel",
                                   style: TextStyle(
-                                    color: Color(0xFF134E4A),
+                                    color: AppColors.navyDark,
                                   ),
                                 ),
                               ),
@@ -206,7 +208,7 @@ class CartScreen extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text("Item removed from cart"),
-                            backgroundColor: Color(0xFF0D9488),
+                            backgroundColor: AppColors.goldAccent,
                             duration: Duration(seconds: 1),
                           ),
                         );
@@ -225,29 +227,14 @@ class CartScreen extends StatelessWidget {
                         child: Row(
                           children: [
                             // Product Image
-                            Container(
-                              width: 100,
-                              height: 100,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                color: Color(0xFFF5F5F5),
-                                image: DecorationImage(
-                                  image: NetworkImage(cartItem.product.imageUrl),
-                                  fit: BoxFit.cover,
-                                  onError: (exception, stackTrace) {},
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: SizedBox(
+                                width: 100,
+                                height: 100,
+                                child: ProductImage(
+                                  imageUrl: cartItem.product.imageUrl,
                                 ),
-                              ),
-                              child: Image.network(
-                                cartItem.product.imageUrl,
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Center(
-                                    child: Icon(
-                                      Icons.shopping_bag_rounded,
-                                      color: Color(0xFF0D9488).withOpacity(0.5),
-                                    ),
-                                  );
-                                },
                               ),
                             ),
                             SizedBox(width: 12),
@@ -261,7 +248,7 @@ class CartScreen extends StatelessWidget {
                                     style: TextStyle(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14,
-                                      color: Color(0xFF134E4A),
+                                      color: AppColors.navyDark,
                                     ),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
@@ -272,7 +259,7 @@ class CartScreen extends StatelessWidget {
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 14,
-                                      color: Color(0xFF0D9488),
+                                      color: AppColors.goldAccent,
                                     ),
                                   ),
                                   SizedBox(height: 8),
@@ -291,7 +278,7 @@ class CartScreen extends StatelessWidget {
                                           icon: Icon(
                                             Icons.remove_rounded,
                                             size: 16,
-                                            color: Color(0xFF0D9488),
+                                            color: AppColors.goldAccent,
                                           ),
                                           onPressed: () async {
                                             try {
@@ -334,7 +321,7 @@ class CartScreen extends StatelessWidget {
                                           icon: Icon(
                                             Icons.add_rounded,
                                             size: 16,
-                                            color: Color(0xFF0D9488),
+                                            color: AppColors.goldAccent,
                                           ),
                                           onPressed: () async {
                                             try {
@@ -378,7 +365,7 @@ class CartScreen extends StatelessWidget {
                                       "Remove Item",
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF134E4A),
+                                        color: AppColors.navyDark,
                                       ),
                                     ),
                                     content: Text(
@@ -393,7 +380,7 @@ class CartScreen extends StatelessWidget {
                                         child: Text(
                                           "Cancel",
                                           style: TextStyle(
-                                            color: Color(0xFF134E4A),
+                                            color: AppColors.navyDark,
                                           ),
                                         ),
                                       ),
@@ -424,7 +411,7 @@ class CartScreen extends StatelessWidget {
                                           ScaffoldMessenger.of(context).showSnackBar(
                                             const SnackBar(
                                               content: Text("Item removed from cart"),
-                                              backgroundColor: Color(0xFF0D9488),
+                                              backgroundColor: AppColors.goldAccent,
                                               duration: Duration(seconds: 1),
                                             ),
                                           );
@@ -503,7 +490,7 @@ class CartScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF134E4A),
+                              color: AppColors.navyDark,
                             ),
                           ),
                         ],
@@ -543,7 +530,7 @@ class CartScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF134E4A),
+                              color: AppColors.navyDark,
                             ),
                           ),
                           Text(
@@ -551,7 +538,7 @@ class CartScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF0D9488),
+                              color: AppColors.goldAccent,
                             ),
                           ),
                         ],
@@ -565,13 +552,13 @@ class CartScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                           gradient: LinearGradient(
                             colors: [
-                              Color(0xFF0D9488),
-                              Color(0xFF06B6D4),
+                              AppColors.goldAccent,
+                              AppColors.goldDark,
                             ],
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: Color(0xFF0D9488).withOpacity(0.4),
+                              color: AppColors.goldAccent.withOpacity(0.4),
                               blurRadius: 15,
                               offset: Offset(0, 5),
                             ),
@@ -611,7 +598,7 @@ class CartScreen extends StatelessWidget {
             visible: cartProvider.items.isNotEmpty,
             child: FloatingActionButton.extended(
               onPressed: () {},
-              backgroundColor: Color(0xFF134E4A),
+              backgroundColor: AppColors.navyDark,
               label: Text(
                 "${cartProvider.totalQuantity} Items",
                 style: TextStyle(

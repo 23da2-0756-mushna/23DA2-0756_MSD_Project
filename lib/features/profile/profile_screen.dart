@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/models/saved_card_model.dart';
 import '../../core/providers/session_provider.dart';
+import '../../core/theme/app_colors.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -14,17 +15,17 @@ class ProfileScreen extends StatelessWidget {
     final user = session.user;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.surfaceLight,
       appBar: AppBar(
         title: const Text(
           'My Account',
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Color(0xFF134E4A),
+            color: AppColors.navyDark,
           ),
         ),
         backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF134E4A),
+        foregroundColor: AppColors.navyDark,
         elevation: 0,
       ),
       body: user == null
@@ -54,7 +55,7 @@ class ProfileScreen extends StatelessWidget {
                       child: Text(
                         session.savedCard == null ? 'Add Card' : 'Edit',
                         style: const TextStyle(
-                          color: Color(0xFF0D9488),
+                          color: AppColors.goldAccent,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -124,7 +125,7 @@ class ProfileScreen extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Card details updated'),
-          backgroundColor: Color(0xFF0D9488),
+          backgroundColor: AppColors.goldAccent,
         ),
       );
     }
@@ -146,7 +147,7 @@ class _AccountHeader extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0F172A), Color(0xFF134E4A)],
+          colors: AppColors.navyHeroGradient,
         ),
       ),
       child: Row(
@@ -159,7 +160,7 @@ class _AccountHeader extends StatelessWidget {
             ),
             child: const CircleAvatar(
               radius: 32,
-              backgroundColor: Color(0xFF0D9488),
+              backgroundColor: AppColors.goldAccent,
               child: Icon(Icons.person_rounded, size: 36, color: Colors.white),
             ),
           ),
@@ -227,7 +228,7 @@ class _SectionCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, color: const Color(0xFF0D9488), size: 22),
+              Icon(icon, color: AppColors.goldAccent, size: 22),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -235,7 +236,7 @@ class _SectionCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF134E4A),
+                    color: AppColors.navyDark,
                   ),
                 ),
               ),
@@ -280,7 +281,7 @@ class _InfoRow extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF2D1B2E),
+                color: AppColors.purpleText,
               ),
             ),
           ),
@@ -303,7 +304,7 @@ class _SavedCardTile extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         gradient: const LinearGradient(
-          colors: [Color(0xFF0D9488), Color(0xFF06B6D4)],
+          colors: AppColors.goldCtaGradient,
         ),
       ),
       child: Column(
@@ -436,7 +437,7 @@ class _CardEditorSheetState extends State<_CardEditorSheet> {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF134E4A),
+              color: AppColors.navyDark,
             ),
           ),
           const SizedBox(height: 16),
